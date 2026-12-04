@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Babbo Natale e la Befana</title>
+<style>
+:root{--bg:#fdf3f0;--card:#fff;--tx:#2b1b1b;--mu:#7a6262;--ac:#c62828;--ac2:#2e7d32;--ok:#2e9e5b;--ko:#d6455d;--bd:#ecd3cf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1314;--card:#2b1c1d;--tx:#fbeeee;--mu:#c9aaaa;--ac:#ff6b6b;--ac2:#66bb6a;--ok:#4cc784;--ko:#ff6b81;--bd:#4a3032}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+#app{max-width:520px;margin:0 auto;padding:16px}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:8px}
+.sm{font:inherit;background:var(--card);color:var(--tx);border:2px solid var(--bd);border-radius:12px;padding:6px 10px;cursor:pointer}
+.bar{height:8px;background:var(--bd);border-radius:9px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--ac2);transition:width .4s}
+.row{display:flex;align-items:flex-end;gap:8px;margin:10px 0;animation:in .3s}
+.row.F{flex-direction:row-reverse}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.av{font-size:46px;line-height:1}
+.b{max-width:78%;background:var(--card);border:2px solid var(--ac);border-radius:16px 16px 16px 4px;padding:10px 12px;line-height:1.4;transition:box-shadow .2s}
+.F .b{border-color:var(--ac2);border-radius:16px 16px 4px 16px}
+.b.talk{box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 30%,transparent)}
+.F .b.talk{box-shadow:0 0 0 4px color-mix(in srgb,var(--ac2) 30%,transparent)}
+.nm{font-size:.75rem;font-weight:700;color:var(--mu);margin-bottom:2px}
+.q{font-weight:700}
+.opt{display:block;width:100%;text-align:left;font:inherit;background:var(--card);color:var(--tx);border:2px solid var(--bd);border-radius:14px;padding:13px;margin:8px 0;cursor:pointer}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 20%,var(--card))}
+.opt.ko{border-color:var(--ko);background:color-mix(in srgb,var(--ko) 20%,var(--card));animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.btn{display:block;width:100%;font:inherit;font-weight:700;background:var(--ac);color:#fff;border:0;border-radius:14px;padding:14px;margin-top:12px;cursor:pointer}
+.big{text-align:center;padding-top:24px}.big .t{font-size:70px}.stars{font-size:40px}
+</style></head><body><div id="app"></div>
+<script>
+var C={B:{e:"🎅",n:"Babbo Natale"},F:{e:"🧙‍♀️",n:"Befana"}};
+var L=[
+{d:[["F","Babbo Natale, da cosa è fatta la materia?"],["B","Ho ho ho! Più di duemila anni fa Democrito pensò a particelle minuscole, impossibili da vedere. Le chiamò atomi."]],w:"F",q:"Cosa significa «atomo» in greco?",o:["Indivisibile","Piccolissimo","Leggero"],r:0,f:["B","Ho ho ho! Esatto, atomo vuol dire indivisibile."],h:"Pensa a qualcosa che non si può spezzare."},
+{d:[["B","Cara Befana, esistono 92 tipi di atomi: si chiamano elementi chimici."],["F","E ognuno ha un simbolo! O è l’ossigeno, C è il carbonio."],["B","E il sodio ha il simbolo Na."]],w:"B",q:"Befana, qual è il simbolo del sodio?",o:["Na","S","So"],r:0,f:["F","Na! Facile come mettere il carbone nelle calze."],h:"Sono due lettere, la prima è N."},
+{d:[["F","Chi è l’atomo più piccolo di tutti?"],["B","Quello di idrogeno, H, il più semplice. Il più grande è quello di uranio, U."]],w:"F",q:"Qual è l’atomo più piccolo e semplice?",o:["Uranio","Idrogeno","Ferro"],r:1,f:["B","Ho ho ho! L’idrogeno, proprio così."],h:"Ha il simbolo H."},
+{d:[["B","Quando due o più atomi si legano forte formano una molecola."],["F","Come l’acqua del mio tè! Due atomi di idrogeno e uno di ossigeno: H₂O."]],w:"B",q:"Quanti atomi di idrogeno ci sono in una molecola d’acqua?",o:["1","2","3"],r:1,f:["F","Due, come le mie scope!"],h:"Guarda il numero piccolo dopo la H."},
+{d:[["F","Allora tutte le sostanze sono uguali?"],["B","Ho ho ho, no! Se la molecola ha atomi di un solo elemento, come O₂, la sostanza è semplice. Se gli elementi sono diversi, è composta."]],w:"F",q:"Quale di queste è una sostanza semplice?",o:["Acqua","Sale da cucina","Ossigeno"],r:2,f:["B","Giusto! L’ossigeno ha solo atomi di O."],h:"Cerca quella con un solo tipo di atomo."},
+{d:[["B","L’anidride carbonica, CO₂, ha un atomo di carbonio e due di ossigeno."]],w:"B",q:"Befana, l’anidride carbonica è una sostanza…",o:["semplice","composta"],r:1,f:["F","Composta, perché ha elementi diversi: C e O!"],h:"Quanti elementi diversi ci sono?"},
+{d:[["F","Perché il sacco di carbone pesa più di quello di caramelle, se sono grandi uguali?"],["B","Per la densità! È il rapporto tra la massa m e il volume V: dice quanta materia c’è nello spazio."]],w:"F",q:"Qual è la formula della densità?",o:["d = m × V","d = m / V","d = V / m"],r:1,f:["B","Ho ho ho! d = m fratto V."],h:"È una divisione: massa diviso volume."},
+{d:[["B","Un decimetro cubo di ferro ha massa 7,9 chili, uno di legno di abete solo 0,9."],["F","E l’acqua ha densità 1 g/cm³!"]],w:"B",q:"Befana, quanto vale la massa di 1 dm³ di ferro?",o:["0,9 kg","7,9 kg","1 kg"],r:1,f:["F","7,9 chili, quasi nove volte il legno!"],h:"Il ferro è il cubo più pesante."},
+{d:[["F","Il peso specifico è Ps = P / V. Con la formula inversa trovi il volume: V = P / Ps."],["B","La ceramica ha Ps = 2,46 g-peso/cm³."]],w:"B",q:"Una tazzina pesa 160 g-peso. Quanto vale circa il suo volume?",o:["394 cm³","2,46 cm³","65 cm³"],r:2,f:["F","Brava mente! 160 diviso 2,46 fa 65,04 cm³."],h:"Dividi 160 per 2,46."}
+];
+var i=0,pts=0,tries=0,on=true,sp=window.speechSynthesis,app=document.getElementById("app");
+function fix(t){return t.replace(/H₂O/g,"acca due o").replace(/CO₂/g,"ci o due").replace(/O₂/g,"o due").replace(/dm³/g,"decimetri cubi").replace(/cm³/g,"centimetri cubi").replace(/=/g," uguale ").replace(/\//g," fratto ").replace(/×/g," per ").replace(/\bNa\b/g,"enne a").replace(/\bPs\b/g,"pi esse").replace(/\bP\b/g,"pi").replace(/\bV\b/g,"vu").replace(/\bm\b/g,"emme").replace(/\bH\b/g,"acca").replace(/\bC\b/g,"ci").replace(/\bU\b/g,"u").replace(/\bd\b/g,"d")}
+var gen=0;
+function say(w,t,el,force){
+ if((!on&&!force)||!sp)return;
+ var g=gen;
+ try{
+  var u=new SpeechSynthesisUtterance(fix(t));u.lang="it-IT";
+  var v=sp.getVoices().filter(function(x){return x.lang&&x.lang.toLowerCase().indexOf("it")===0});
+  if(v.length)u.voice=v[0];
+  u.pitch=w==="B"?0.4:1.7;u.rate=w==="B"?0.9:1;
+  if(el){u.onstart=function(){el.classList.add("talk")};u.onend=u.onerror=function(){el.classList.remove("talk")}}
+  setTimeout(function(){if(g!==gen)return;try{sp.resume();sp.speak(u)}catch(e){}},150);
+ }catch(e){}
+}
+function stop(){gen++;try{sp&&sp.cancel()}catch(e){}}
+var URL_G="https://claude.ai/artifact/VmE35csCHgGACKCqbDXdYn";
+function share(){
+ var b=this,d={title:"Babbo Natale e la Befana",text:"Gioca con me a imparare la materia! 🎅🧙‍♀️",url:URL_G};
+ if(navigator.share){navigator.share(d).catch(function(){});return}
+ try{navigator.clipboard.writeText(URL_G).then(function(){b.textContent="Link copiato ✅"},function(){b.textContent=URL_G})}catch(e){b.textContent=URL_G}
+}
+function speakEl(el){
+ var w=el.parentNode.className.indexOf("F")>-1?"F":"B";
+ stop();say(w,el.lastChild.textContent,el,true);
+}
+function testVoice(){
+ var s=document.getElementById("vs");
+ if(!sp){s.textContent="Questo browser non supporta la voce. Prova con Chrome o Safari.";return}
+ stop();say("B","Ho ho ho! Mi senti?",null,true);say("F","Sì, ti sento benissimo!",null,true);
+ var n=sp.getVoices().filter(function(x){return x.lang&&x.lang.toLowerCase().indexOf("it")===0}).length;
+ s.textContent=n?"Se non senti niente: alza il volume multimediale e togli il silenzioso.":"Non trovo una voce italiana: installala da Impostazioni > Sintesi vocale (Google).";
+}
+function bub(w,t,q,id){return '<div class="row '+w+'"><div class="av">'+C[w].e+'</div><div class="b" id="'+id+'" onclick="speakEl(this)"><div class="nm">'+C[w].n+' 🔈 tocca per ascoltare</div><div'+(q?' class="q"':'')+'>'+t+'</div></div></div>'}
+function sh(a){return a.map(function(x,k){return{t:x,k:k}}).sort(function(){return Math.random()-.5})}
+function start(){
+ app.innerHTML='<div class="big"><div class="t">🎅🧙‍♀️</div><h2>Babbo Natale e la Befana</h2><p>Ti spiegano la materia parlando e poi ti fanno le domande. Alza il volume!</p><button class="btn" id="tv" style="background:var(--ac2)">🔊 Prova la voce</button><p id="vs" style="color:var(--mu);font-size:.9rem"></p><button class="btn" id="st">Inizia 🎄</button><button class="btn" id="sh1" style="background:var(--ac2)">📤 Condividi</button></div>';
+ document.getElementById("sh1").onclick=share;
+ document.getElementById("tv").onclick=testVoice;
+ document.getElementById("st").onclick=function(){i=0;pts=0;show()};
+}
+function show(){
+ stop();
+ if(i>=L.length)return end();
+ var l=L[i];tries=0;
+ var h='<div class="top"><span>Livello '+(i+1)+'/'+L.length+'</span><span>⭐ '+pts+'</span><button class="sm" id="mu">'+(on?"🔊":"🔇")+'</button><button class="sm" id="rp">🔁</button></div><div class="bar"><i style="width:'+(i/L.length*100)+'%"></i></div>';
+ l.d.forEach(function(x,k){h+=bub(x[0],x[1],0,"d"+k)});
+ h+=bub(l.w,l.q,1,"qq")+'<div id="o"></div><div id="fb"></div><div id="nx"></div>';
+ app.innerHTML=h;
+ var o=document.getElementById("o");
+ sh(l.o).forEach(function(x){var b=document.createElement("button");b.className="opt";b.textContent=x.t;b.onclick=function(){pick(b,x.k===l.r,l)};o.appendChild(b)});
+ function talk(){stop();l.d.forEach(function(x,k){say(x[0],x[1],document.getElementById("d"+k))});say(l.w,l.q,document.getElementById("qq"))}
+ document.getElementById("mu").onclick=function(){on=!on;if(!on)stop();this.textContent=on?"🔊":"🔇";if(on)talk()};
+ document.getElementById("rp").onclick=function(){var p=on;on=true;talk();on=p||true;document.getElementById("mu").textContent="🔊"};
+ talk();
+}
+function pick(b,ok,l){
+ var fb=document.getElementById("fb");stop();
+ if(ok){b.classList.add("ok");if(tries===0)pts+=10;
+  document.querySelectorAll(".opt").forEach(function(x){x.disabled=true});
+  fb.innerHTML=bub(l.f[0],l.f[1]+(tries===0?" +10 ⭐":""),0,"ff");
+  say(l.f[0],l.f[1],document.getElementById("ff"));
+  document.getElementById("nx").innerHTML='<button class="btn" id="go">Avanti</button>';
+  document.getElementById("go").onclick=function(){i++;show();window.scrollTo(0,0)};
+ }else{tries++;b.classList.add("ko");b.disabled=true;
+  var w=l.w==="B"?"F":"B",t="Quasi! Suggerimento: "+l.h;
+  fb.innerHTML=bub(w,t,0,"ff");say(w,t,document.getElementById("ff"))}
+}
+function end(){
+ var t=L.length*10,s=pts>=t*.85?3:pts>=t*.55?2:1;
+ var m=s===3?"Ho ho ho! Siete due scienziati della materia!":s===2?"Ottimo lavoro, ripassa ancora un po’!":"Buon inizio: rileggi le pagine e riprova!";
+ app.innerHTML='<div class="big"><div class="t">🏆</div><h2>Missione completata!</h2><div class="stars">'+"⭐".repeat(s)+"☆".repeat(3-s)+'</div><p>Punteggio: <b>'+pts+' / '+t+'</b></p><p>'+m+'</p><p>🎅 🧙‍♀️</p><button class="btn" id="re">Gioca ancora</button><button class="btn" id="sh2" style="background:var(--ac2)">📤 Condividi con i compagni</button></div>';
+ say("B",m);
+ document.getElementById("sh2").onclick=share;
+ document.getElementById("re").onclick=function(){i=0;pts=0;show()};
+}
+start();
+</script></body></html>
